@@ -1,0 +1,21 @@
+name: Node.js CI
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: socket.io CI implementation in GitHub Actions and tech stack is nodejs
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20.x"
+    - run: npm install
+      echo "Installing dependencies..."
+    - run: npm test -if-present
+      echo "Running tests..."
+    - run: npm run lint
+      echo "Linting the code..."
